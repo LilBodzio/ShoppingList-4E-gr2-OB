@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:views="clr-namespace:ShoppingList.Views"
+             x:Class="ShoppingList.Views.MainPage"
+             x:DataType="models:MainViewModel"
+             Title="Lista zakupów">
+
+    <Grid Padding="12" RowSpacing="8" RowDefinitions="Auto,Auto,*">
+        <VerticalStackLayout Spacing="8">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Text="Eksportuj listę" Command="{Binding ExportCommand}" />
+                <Button Grid.Column="1" Text="Importuj listę" Command="{Binding ImportCommand}" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#D0D0D0, Dark=#555555}" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Placeholder="Nowa kategoria" Text="{Binding NewCategoryName}"
+                       ReturnCommand="{Binding AddCategoryCommand}" />
+                <Button Grid.Column="1" Text="Dodaj kategorię" Command="{Binding AddCategoryCommand}" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{AppThemeBinding Light=#D0D0D0, Dark=#555555}" />
+
+            <Entry Placeholder="Nazwa produktu" Text="{Binding NewName}" ReturnCommand="{Binding AddCommand}" />
+            <Grid ColumnDefinitions="*,2*" ColumnSpacing="8">
+                <Picker Title="Jednostka" ItemsSource="{Binding Units}" SelectedItem="{Binding NewUnit}" />
+                <Picker Grid.Column="1" Title="Kategoria" ItemsSource="{Binding CategoryNames}"
+                        SelectedItem="{Binding NewCategory}" />
+            </Grid>
+            <HorizontalStackLayout Spacing="4">
+                <CheckBox IsChecked="{Binding NewIsOptional}" Color="#F59E0B" />
+                <Label Text="Produkt opcjonalny" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Button Text="Dodaj produkt" Command="{Binding AddCommand}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+            <Label Text="Sortuj:" VerticalOptions="Center" />
+            <Picker Grid.Column="1" Title="Sortowanie" ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSortOption}" />
+            <Button Grid.Column="2" Text="{Binding SortDirectionText}" IsVisible="{Binding IsSortedFlat}"
+                    Command="{Binding ToggleSortDirectionCommand}" />
+        </Grid>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Categories}" SelectionMode="None"
+                        IsVisible="{Binding IsGroupedByCategory}" ItemSizingStrategy="MeasureAllItems">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <views:CategoryView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding SortedProducts}" SelectionMode="None"
+                        IsVisible="{Binding IsSortedFlat}" ItemSizingStrategy="MeasureAllItems">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <views:ProductView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="Brak produktów na liście" Padding="8" Opacity="0.6" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+</ContentPage>

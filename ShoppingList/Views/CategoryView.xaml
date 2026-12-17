@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ShoppingList.Models"
+             xmlns:views="clr-namespace:ShoppingList.Views"
+             x:Class="ShoppingList.Views.CategoryView"
+             x:DataType="models:CategoryViewModel">
+    <VerticalStackLayout Spacing="4" Padding="0,4">
+        <Border Padding="12,10" StrokeThickness="1"
+                Stroke="{AppThemeBinding Light=#D0D0D0, Dark=#555555}"
+                StrokeShape="RoundRectangle 8">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+            </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Label Text="{Binding ArrowText}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding Name}" FontSize="20" FontAttributes="Bold"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="2" Text="{Binding CountText}" FontSize="16" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <VerticalStackLayout IsVisible="{Binding IsExpanded}" Padding="8,0,0,0"
+                             BindableLayout.ItemsSource="{Binding Products}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate>
+                    <views:ProductView />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+            <BindableLayout.EmptyView>
+                <Label Text="Brak produktów w tej kategorii" Padding="8" Opacity="0.6" />
+            </BindableLayout.EmptyView>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>
